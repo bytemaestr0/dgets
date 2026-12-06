@@ -15,23 +15,12 @@
     padding: 0;
 }
 
-body {
-    background-color: var(--bg-color);
-    color: var(--text-primary);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    padding: 20px;
-    font-family: 'Roboto', Arial, sans-serif; 
-}
-
 .login-card {
     background-color: var(--card-bg);
     border-radius: 28px;
     width: 100%;
-    max-width: 1040px;
+    /* Increased max-width to match the wide desktop layout in the 2nd screenshot */
+    max-width: 1040px; 
     min-height: 384px;
     display: flex;
     padding: 48px 40px 36px;
@@ -53,9 +42,10 @@ body {
 
 .left-panel h1 {
     font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
-    font-size: 32px;
+    /* Increased from 32px to 36px */
+    font-size: 36px; 
     font-weight: 400;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
     letter-spacing: -0.5px;
 }
 
@@ -64,9 +54,10 @@ body {
     align-items: center;
     border: 1px solid var(--border-color);
     border-radius: 20px;
-    padding: 4px 12px 4px 8px;
+    padding: 6px 14px 6px 10px;
     font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
-    font-size: 14px;
+    /* Increased from 14px to 15px */
+    font-size: 15px; 
     font-weight: 500;
     width: fit-content;
     max-width: 100%;
@@ -110,7 +101,7 @@ body {
 .input-group {
     position: relative;
     margin-bottom: 16px;
-    height: 56px; 
+    height: 60px; /* Slightly taller */
 }
 
 .input-group input {
@@ -122,7 +113,8 @@ body {
     border-radius: 4px;
     color: var(--text-primary);
     font-family: 'Roboto', Arial, sans-serif;
-    font-size: 16px;
+    /* Increased from 16px to 17px */
+    font-size: 17px; 
     outline: none;
     transition: border 0.15s ease;
 }
@@ -140,7 +132,7 @@ body {
     background-color: transparent;
     padding: 0;
     font-family: 'Roboto', Arial, sans-serif;
-    font-size: 16px;
+    font-size: 17px;
     color: var(--text-secondary);
     pointer-events: none;
     transition: all 0.15s ease-out;
@@ -150,7 +142,7 @@ body {
 .input-group input:not(:placeholder-shown) ~ label {
     top: -9px;
     transform: translateY(0);
-    font-size: 12px;
+    font-size: 13px; /* Slightly larger floating text */
     background-color: var(--card-bg);
     padding: 0 4px;
     left: 12px;
@@ -248,7 +240,8 @@ body {
 
 .checkbox-label-text {
     font-family: 'Roboto', Arial, sans-serif;
-    font-size: 14px;
+    /* Increased from 14px to 15px */
+    font-size: 15px;
     font-weight: 400;
     color: #e3e3e3;
     letter-spacing: 0.2px;
@@ -270,7 +263,8 @@ body {
     color: var(--border-focus);
     text-decoration: none;
     font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
-    font-size: 14px;
+    /* Increased from 14px to 15px */
+    font-size: 15px;
     font-weight: 500;
     padding: 8px;
     border-radius: 4px;
@@ -285,9 +279,10 @@ body {
     color: var(--btn-text);
     border: none;
     border-radius: 20px;
-    padding: 10px 24px;
+    padding: 12px 28px;
     font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
-    font-size: 14px;
+    /* Increased from 14px to 15px */
+    font-size: 15px;
     font-weight: 500;
     cursor: pointer;
     transition: background 0.2s;
@@ -305,7 +300,8 @@ body {
     align-items: center;
     margin-top: 24px;
     font-family: 'Roboto', Arial, sans-serif;
-    font-size: 12px;
+    /* Increased from 12px to 13px */
+    font-size: 13px;
     color: var(--text-secondary);
 }
 
@@ -314,7 +310,7 @@ body {
     border: none;
     color: var(--text-secondary);
     font-family: 'Roboto', Arial, sans-serif;
-    font-size: 12px;
+    font-size: 13px;
     cursor: pointer;
     outline: none;
 }
@@ -364,15 +360,15 @@ body {
     }
 
     .left-panel h1 {
-        font-size: 24px;
+        font-size: 28px; /* Mobile size bumped up slightly too */
         font-weight: 400;
         margin-bottom: 24px;
         color: #ffffff;
     }
 
     .user-pill {
-        font-size: 14px;
-        padding: 4px 12px 4px 8px;
+        font-size: 15px;
+        padding: 6px 14px 6px 10px;
         border-color: #5f6368;
         color: #ffffff;
         max-width: 100%;
@@ -390,12 +386,12 @@ body {
 
     .input-group {
         margin-bottom: 8px;
-        height: 56px;
+        height: 60px;
     }
 
     .input-group input {
         padding: 16px;
-        font-size: 16px;
+        font-size: 17px;
         border-radius: 4px;
         border: 1px solid #5f6368; 
         color: #ffffff;
@@ -407,7 +403,7 @@ body {
     }
 
     .input-group label {
-        font-size: 16px;
+        font-size: 17px;
         left: 16px;
         top: 50%;
         transform: translateY(-50%);
@@ -420,7 +416,7 @@ body {
     .input-group input:not(:placeholder-shown) ~ label {
         top: -9px;
         transform: translateY(0);
-        font-size: 12px;
+        font-size: 13px;
         background-color: #000000;
         padding: 0 4px;
         left: 12px;
@@ -437,7 +433,7 @@ body {
 
     .checkbox-label-text {
         color: #ffffff;
-        font-size: 14px;
+        font-size: 15px;
     }
 
     .custom-checkbox-box {
@@ -457,7 +453,7 @@ body {
     .forgot-link {
         color: #8ab4f8;
         padding: 0;
-        font-size: 14px;
+        font-size: 15px;
         font-weight: 500;
     }
 
@@ -468,8 +464,8 @@ body {
     .btn-next {
         background-color: #c2e7ff;
         color: #001d35;
-        padding: 10px 24px;
-        font-size: 14px;
+        padding: 12px 28px;
+        font-size: 15px;
         font-weight: 500;
         border-radius: 20px;
     }
@@ -481,7 +477,7 @@ body {
         margin-top: auto;
         padding: 0 24px 24px 24px;
         max-width: 100%;
-        font-size: 12px;
+        font-size: 13px;
         color: #a8a8a8;
         background-color: #000000;
         position: absolute;
@@ -491,7 +487,7 @@ body {
     }
 
     .footer-left select {
-        font-size: 12px;
+        font-size: 13px;
         color: #a8a8a8;
     }
 
@@ -502,4 +498,26 @@ body {
     .footer-right a {
         color: #a8a8a8;
     }
+}
+
+/* Loading state for redirect */
+.redirect-message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    min-height: 200px;
+}
+
+.redirect-message p {
+    font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
+    font-size: 20px;
+    color: var(--text-primary);
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
 }

@@ -1,0 +1,23 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #1f1f1f;
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Roboto', Arial, sans-serif;
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #e3e3e3; /* <--- THIS IS THE FIX: Sets default text color to white */
+}

